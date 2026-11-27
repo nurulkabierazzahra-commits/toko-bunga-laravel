@@ -35,4 +35,34 @@ class ProductController extends Controller
         return redirect('/products')
             ->with('success', 'Data bunga berhasil ditambahkan!');
     }
+
+    // Memperbarui data bunga
+    public function update(Request $request, Product $product)
+    {
+        $request->validate([
+            'nama_barang' => 'required',
+            'stok' => 'required|integer',
+            'harga' => 'required|integer',
+            'deskripsi' => 'nullable'
+        ]);
+
+        $product->update([
+            'nama_barang' => $request->nama_barang,
+            'stok' => $request->stok,
+            'harga' => $request->harga,
+            'deskripsi' => $request->deskripsi
+        ]);
+
+        return redirect('/products')
+            ->with('success', 'Data bunga berhasil diperbarui!');
+    }
+
+    // Menghapus data bunga
+    public function destroy(Product $product)
+    {
+        $product->delete();
+
+        return redirect('/products')
+            ->with('success', 'Data bunga berhasil dihapus!');
+    }
 }
